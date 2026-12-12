@@ -101,6 +101,7 @@ WorkHive AI addresses this problem by providing an API-based machine learning re
 | Backend Framework       | FastAPI                       |
 | Machine Learning        | Scikit-learn                  |
 | Data Processing         | Pandas                        |
+| Data Visualization      | Matplotlib                    |
 | API Server              | Uvicorn                       |
 | Testing                 | Pytest                        |
 | Containerization        | Docker                        |
@@ -661,11 +662,23 @@ pip install -r requirements.txt
 
 Use the actual FastAPI application module configured in the repository.
 
-For example, if the entry point is `main.py`:
+Run the API from the repository root:
 
 ```bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+### Create a dataset visualization
+
+Generate a PNG with job-category counts, median salaries, experience vs. salary,
+and the most common skills:
+
+```bash
+python -m ml.visualize
+```
+
+The image is saved to `outputs/job_market_overview.png` by default. Override the
+dataset or output location with `--data` and `--output`.
 
 Open:
 
@@ -904,4 +917,5 @@ Project: [WorkHive AI](https://github.com/DevalGarg129/workhive-ai)
 If you find this project useful, consider giving the repository a star!
 
 WorkHive AI demonstrates the journey of taking a machine learning application from local development to a containerized AWS cloud deployment.
+
 # workhive-ai
